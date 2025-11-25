@@ -1,9 +1,19 @@
+"use client";
+
+import ProtectedRoute from "@/app/components/ProtectedRoute";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, BarChart3, Users, Clock } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { BarChart3, Clock, Plus, Users } from "lucide-react";
 import Link from "next/link";
 
-export default function PollsDashboard() {
+function PollsDashboard() {
   // Placeholder data - replace with actual data from your backend
   const polls = [
     {
@@ -39,7 +49,9 @@ export default function PollsDashboard() {
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Polls Dashboard</h1>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            Polls Dashboard
+          </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
             Create, manage, and participate in polls
           </p>
@@ -58,15 +70,9 @@ export default function PollsDashboard() {
             <CardHeader>
               <div className="flex justify-between items-start">
                 <CardTitle className="text-lg">{poll.title}</CardTitle>
-                <span
-                  className={`px-2 py-1 text-xs rounded-full ${
-                    poll.isActive
-                      ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
-                      : "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
-                  }`}
-                >
+                <Badge variant={poll.isActive ? "success" : "secondary"}>
                   {poll.isActive ? "Active" : "Closed"}
-                </span>
+                </Badge>
               </div>
               <CardDescription>{poll.description}</CardDescription>
             </CardHeader>
@@ -128,5 +134,13 @@ export default function PollsDashboard() {
         </Card>
       )}
     </div>
+  );
+}
+
+export default function ProtectedPollsDashboard() {
+  return (
+    <ProtectedRoute>
+      <PollsDashboard />
+    </ProtectedRoute>
   );
 }

@@ -1,11 +1,20 @@
-import Link from "next/link";
+"use client";
+
+import { useAuth } from "@/app/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { BarChart3, Plus, User, LogOut } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { BarChart3, LogOut } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export function Navigation() {
-  // Placeholder for authentication state - replace with actual auth logic
-  const isAuthenticated = false;
-  const user = null;
+  const { user } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push("/auth/login");
+  };
 
   return (
     <nav className="border-b bg-white dark:bg-gray-900 dark:border-gray-800">
@@ -18,7 +27,7 @@ export function Navigation() {
                 PollApp
               </span>
             </Link>
-            
+
             <div className="hidden md:flex items-center space-x-6">
               <Link
                 href="/polls"
@@ -36,12 +45,17 @@ export function Navigation() {
           </div>
 
           <div className="flex items-center space-x-4">
-            {isAuthenticated ? (
+            {user ? (
               <div className="flex items-center space-x-4">
+                <Link href="/profile">
+                  <Button variant="ghost" size="sm">
+                    Profile
+                  </Button>
+                </Link>
                 <span className="text-sm text-gray-600 dark:text-gray-400">
-                  Welcome, {user?.name || "User"}
+                  Welcome, {user?.email}
                 </span>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" onClick={handleLogout}>
                   <LogOut className="h-4 w-4 mr-2" />
                   Sign Out
                 </Button>
@@ -54,9 +68,7 @@ export function Navigation() {
                   </Button>
                 </Link>
                 <Link href="/auth/register">
-                  <Button size="sm">
-                    Sign Up
-                  </Button>
+                  <Button size="sm">Sign Up</Button>
                 </Link>
               </div>
             )}
